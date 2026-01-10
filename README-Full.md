@@ -23,7 +23,7 @@ An AI-powered chatbot application that predicts disease risk (e.g., diabetes) fr
 
 ```bash
 # Clone repository
-git clone https://github.com/yourusername/disease-predict-chatbot.git
+git clone https://github.com/YOUR_ACTUAL_USERNAME/disease-predict-chatbot.git
 cd disease-predict-chatbot
 
 # Copy environment file
@@ -97,7 +97,7 @@ GET /health
 
 ### Predict Disease Risk
 ```bash
-POST /predict
+POST /api/v1/predict
 Content-Type: application/json
 
 {
@@ -218,7 +218,8 @@ OPENAI_API_KEY=sk-...
 
 - **Prometheus**: `http://localhost:9090` (metrics)
 - **API Health**: `GET /health`
-- **Swagger UI**: `http://localhost:8000/docs`
+- **Swagger UI**: `http://localhost:8000/docs` (interactive API testing)
+- **OpenAPI JSON**: `http://localhost:8000/openapi.json` (raw specification)
 
 ## Performance Metrics
 
@@ -285,15 +286,15 @@ If you use this project in research, please cite:
   title={Disease Predict ChatBot},
   author={Your Name},
   year={2025},
-  url={https://github.com/yourusername/disease-predict-chatbot}
+  url={https://github.com/tiannachristiansen/disease-predict-chatbot}
 }
 ```
 
 ## Support
 
-- 📧 Email: support@example.com
-- 🐛 Issues: [GitHub Issues](https://github.com/yourusername/disease-predict-chatbot/issues)
-- 💬 Discussions: [GitHub Discussions](https://github.com/yourusername/disease-predict-chatbot/discussions)
+- 📧 Email: tianna.hedges@gmail.com
+- 🐛 Issues: [GitHub Issues](https://github.com/tiannachristiansen/disease-predict-chatbot/issues)
+- 💬 Discussions: [GitHub Discussions](https://github.com/tiannachristiansen/disease-predict-chatbot/discussions)
 
 ## Disclaimer
 

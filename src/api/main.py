@@ -30,7 +30,6 @@ async def lifespan(app: FastAPI):
 from fastapi.openapi.docs import (
     get_redoc_html,
     get_swagger_ui_html,
-    get_swagger_ui_oauth2_redirect_html,
 )
 
 app = FastAPI(
@@ -40,7 +39,6 @@ app = FastAPI(
     lifespan=lifespan,
     docs_url="/docs",
     redoc_url=None,  # Disable ReDoc to avoid CORB issues
-
 )
 
 # CORS middleware
@@ -100,6 +98,8 @@ if __name__ == "__main__":
         port=8000,
         reload=True,
     )
+
+
 # Custom documentation routes to avoid CORB issues
 @app.get("/docs", include_in_schema=False)
 async def get_swagger_ui():
@@ -107,6 +107,7 @@ async def get_swagger_ui():
         openapi_url="/openapi.json",
         title="API Docs",
     )
+
 
 @app.get("/redoc", include_in_schema=False)
 async def get_redoc():

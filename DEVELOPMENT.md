@@ -12,19 +12,11 @@
 
 1. **Clone the repository**
 ```bash
-git clone https://github.com/yourusername/disease-predict-chatbot.git
+git clone https://github.com/tiannachristiansen/disease-predict-chatbot.git
 cd disease-predict-chatbot
 ```
-
 2. **Create virtual environment**
 ```bash
-LowLevelFatalError [File:D:\ASE\Engine\Source\Runtime\RenderCore\Private\RenderingThread.cpp] [Line: 653] 
-Rendering thread exception:
-
-
-
-
-
 # Windows
 venv\Scripts\activate
 
@@ -37,8 +29,20 @@ source venv/bin/activate
 pip install -r requirements.txt
 pip install -e ".[dev]"
 ```
-
+**Note**: Database migrations require alembic configuration. 
+For the MVP version, you can skip migrations and use:
+```
+python
+from src.database.connection import init_db
+init_db()
+```
 4. **Set up environment variables**
+```
+**Note**: For the MVP version, you may not need all these variables yet. 
+Start with just:
+- DATABASE_URL
+- OPENAI_API_KEY (if implementing LangChain chatbot)
+- JWT_SECRET (for future authentication)
 ```bash
 cp .env.example .env
 # Edit .env with your configuration
@@ -48,7 +52,6 @@ cp .env.example .env
 ```bash
 pre-commit install
 ```
-
 6. **Run database migrations**
 ```bash
 alembic upgrade head
@@ -59,11 +62,13 @@ alembic upgrade head
 uvicorn src.api.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-## Docker Setup
+## Optional: Docker Setup
+
+> **Note**: Docker is optional for local development. You can run the API directly with uvicorn using `uvicorn src.api.main:app --reload` (see Installation Steps above). Docker is primarily useful for containerization, testing in isolation, and production deployment.
 
 ### Using Docker Compose
 ```bash
-docker-compose -f docker/docker-compose.yml up -d
+docker compose -f docker/docker-compose.yml up -d
 ```
 
 This starts:
@@ -130,7 +135,6 @@ alembic downgrade -1
 
 Once the server is running, visit:
 - **Swagger UI**: http://localhost:8000/docs
-- **ReDoc**: http://localhost:8000/redoc
 
 ## Project Structure
 

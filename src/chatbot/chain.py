@@ -1,7 +1,5 @@
 """LangChain chatbot integration"""
 
-from typing import Optional
-
 from src.chatbot.prompts import FOLLOWUP_TEMPLATES, SYSTEM_PROMPT
 
 
@@ -23,7 +21,7 @@ class DiseasePredictChatbot:
         """
         self.conversation_history.append({"role": role, "content": content})
 
-    def get_followup_questions(self, context: Optional[str] = None) -> list[str]:
+    def get_followup_questions(self, context: str | None = None) -> list[str]:
         """Generate follow-up questions
 
         Args:

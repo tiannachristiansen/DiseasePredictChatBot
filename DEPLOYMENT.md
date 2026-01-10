@@ -24,6 +24,10 @@ API_KEY
 SLACK_WEBHOOK
 ```
 
+## CI/CD Pipeline
+
+> **Note**: Automated CI/CD pipeline setup is a future enhancement. Currently, the deployment strategies below are manual processes. To implement automated testing, building, and deployment, set up GitHub Actions workflows or other CI/CD tools.
+
 ## Deployment Strategies
 
 ### 1. AWS App Runner (Recommended for rapid deployment)
@@ -32,7 +36,7 @@ SLACK_WEBHOOK
 # Create service
 aws apprunner create-service \
   --service-name disease-predict-chatbot \
-  --source-configuration '{"ImageRepository":{"ImageIdentifier":"ghcr.io/yourusername/disease-predict-chatbot:latest","ImageRepositoryType":"ECR_PUBLIC"}}'
+  --source-configuration '{"ImageRepository":{"ImageIdentifier":"ghcr.io/tiannachristiansen/disease-predict-chatbot:latest","ImageRepositoryType":"ECR_PUBLIC"}}'
 
 # Deploy new version
 aws apprunner start-deployment --service-arn <service-arn>
@@ -45,14 +49,14 @@ aws apprunner start-deployment --service-arn <service-arn>
 ssh -i your-key.pem ec2-user@your-instance-ip
 
 # Pull latest image
-docker pull ghcr.io/yourusername/disease-predict-chatbot:latest
+docker pull ghcr.io/tiannachristiansen/disease-predict-chatbot:latest
 
 # Run container
 docker run -d \
   -p 80:8000 \
   --env-file .env \
   --name disease-predict \
-  ghcr.io/yourusername/disease-predict-chatbot:latest
+  ghcr.io/tiannachristiansen/disease-predict-chatbot:latest
 ```
 
 ### 3. AWS ECS (Elastic Container Service)

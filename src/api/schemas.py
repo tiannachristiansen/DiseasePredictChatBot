@@ -1,7 +1,5 @@
 """API Schemas - Pydantic models for request/response validation"""
 
-from typing import Optional
-
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
@@ -88,9 +86,7 @@ class ChatMessage(BaseModel):
     """Chat message from user"""
 
     message: str = Field(..., min_length=1, description="User message")
-    conversation_id: Optional[str] = Field(
-        default=None, description="Conversation ID for context"
-    )
+    conversation_id: str | None = Field(default=None, description="Conversation ID for context")
 
     @field_validator("message")
     @classmethod

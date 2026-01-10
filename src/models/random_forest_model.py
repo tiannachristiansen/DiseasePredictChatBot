@@ -2,7 +2,6 @@
 
 import pickle
 from pathlib import Path
-from typing import Optional
 
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier
@@ -14,8 +13,8 @@ class DiseasePredictor:
 
     def __init__(self):
         """Initialize the predictor"""
-        self.model: Optional[RandomForestClassifier] = None
-        self.scaler: Optional[StandardScaler] = None
+        self.model: RandomForestClassifier | None = None
+        self.scaler: StandardScaler | None = None
         self.feature_names = [
             "age",
             "gender_encoded",
@@ -137,4 +136,4 @@ class DiseasePredictor:
             raise RuntimeError("Model not trained.")
 
         importances = self.model.feature_importances_
-        return dict(zip(self.feature_names, importances))
+        return dict(zip(self.feature_names, importances, strict=False))
