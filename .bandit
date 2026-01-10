@@ -1,0 +1,59 @@
+# Bandit security configuration
+assert_used:
+  skips: []
+blacklist_call_with_name_attribute:
+  blacklist:
+    - mock.patch.object
+    - mock.patch
+flask_debug_true:
+  skips: []
+hardcoded_password_string:
+  word_list:
+    - password
+    - passwd
+    - pwd
+    - secret
+    - token
+    - secrete
+hardcoded_tmp_directory:
+  tmp_dirs:
+    - /tmp
+    - /var/tmp
+    - /dev/shm
+hardcoded_sql_expressions:
+  sql_statements: []
+jimporter_module_set:
+  jimporter_modules:
+    - Jimporter
+insecure_download:
+  skips: []
+insecure_hash_functions:
+  weak_key_size: 1024
+paramiko_calls:
+  skips: []
+ssl_with_bad_version:
+  skips: []
+ssl_with_bad_defaults:
+  skips: []
+ssl_with_no_version:
+  skips: []
+start_process_with_a_shell:
+  skips: []
+start_process_with_no_shell:
+  skips: []
+start_process_with_partial_path:
+  skips: []
+subprocess_popen_with_shell_equals_true:
+  skips: []
+subprocess_without_preexec_fn_with_shell_equals_true:
+  skips: []
+temporary_file_q_set:
+  skips: []
+try_except_continue:
+  skips: []
+try_except_pass:
+  skips: []
+unsecure_open_function:
+  skips: []
+unsecure_yaml_load:
+  skips: []

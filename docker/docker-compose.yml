@@ -1,0 +1,70 @@
+version: '3.9'
+
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:16-alpine
+    container_name: disease-predict-db
+    environment:
+      POSTGRES_USER: ${DB_USER:-disease_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-secure_password}
+      POSTGRES_DB: ${DB_NAME:-disease_predict_db}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-disease_user} -d ${DB_NAME:-disease_predict_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - disease-predict-network
+
+  # Main API Service
+  api:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile
+    container_name: disease-predict-api
+    environment:
+      DATABASE_URL: postgresql://${DB_USER:-disease_user}:${DB_PASSWORD:-secure_password}@db:5432/${DB_NAME:-disease_predict_db}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      JWT_SECRET: ${JWT_SECRET:-your-secret-key-change-in-production}
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ../src:/app/src
+      - model_cache:/app/models
+    networks:
+      - disease-predict-network
+    command: uvicorn src.api.main:app --host 0.0.0.0 --port 8000 --reload
+
+  # Optional: Prometheus for metrics
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: disease-predict-prometheus
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"
+    networks:
+      - disease-predict-network
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+
+volumes:
+  postgres_data:
+  model_cache:
+  prometheus_data:
+
+networks:
+  disease-predict-network:
+    driver: bridge
